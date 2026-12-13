@@ -6,5 +6,6 @@ __pycache__/
 *.sqlite
 *.sqlite-*
 .hzm/
+audit_lane/
 .env
 .env.*

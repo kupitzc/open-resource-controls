@@ -1,0 +1,20 @@
+{
+  "audit_lane.py": {
+    "original_sha256": "64d6283f0cbba90b1d40e8cf99586a8216cb95674225fabfc248317ffd99244b",
+    "changes": "Generic workspace location and policy examples; shared kernel file lock."
+  },
+  "test_audit_lane.py": {
+    "original_sha256": "f9934c8aed113c687be4c733e1ecf81e3edc8de6d60f0e97c8f7e426a475f1bf",
+    "changes": "Synthetic project labels."
+  },
+  "workspace_lock.py": {
+    "public_source": "https://github.com/kupitzc/harmonizer-protocol/blob/c50627ac19577c6dadb5bcc0eccc40e1e93dd8d2/cockpit/tools/hzm_paths.py",
+    "functions": [
+      "_reject_symlink_chain",
+      "_try_guard",
+      "create_exclusive_json",
+      "file_lock",
+      "utc_now_str"
+    ]
+  }
+}

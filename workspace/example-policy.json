@@ -1,0 +1,8 @@
+{
+  "forbidden_paths": [
+    "(^|/)(?:\\.env(?:\\.|$)|\\.hzm/|private-data/|accounts/|clients/)",
+    "\\.(?:pem|p12|pfx|key)$"
+  ],
+  "forbidden_text": ["-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----"],
+  "max_blob_bytes": 5000000
+}

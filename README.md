@@ -1,5 +1,7 @@
 # Local workload controls
 
+The [workspace review tools](workspace/README.md) coordinate file claims on one host and check a Git revision for material covered by the owner's publication policy. The repository contains the protocol and synthetic examples. Keep your actual policy, missions and receipts in your own workspace.
+
 Three standard-library Python tools for bounded local experiments. The source includes a SQLite accounting ledger, a resource admission policy, and a child-process runner for trusted Python fixtures.
 
 **Mission budget.** `MissionLedger` stores limits and work reservations in an operator-supplied local SQLite file. Open a session, reserve time before a request, finish the request with its outcome, then end the session. A process restart leaves unresolved work for explicit reconciliation. Labels and any details supplied by the caller are stored in that database. Give it a path in private runtime storage.
