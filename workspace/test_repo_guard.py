@@ -24,6 +24,11 @@ class PublicHistoryTest(unittest.TestCase):
             git("commit", "-qm", "Public fixture")
             self.assertEqual(inspect(root, policy), [])
             self.assertTrue(inspect(root, {**policy, "approved_commit": "0" * 40}))
+            # Missing origin remote with allowed_remote policy returns clean finding (no crash)
+            self.assertEqual(
+                inspect(root, {**policy, "allowed_remote": "https://example.org/second.git"}),
+                ["Push destination differs from the release receipt"],
+            )
             git("remote", "add", "origin", "https://example.org/first.git")
             self.assertTrue(inspect(root, {**policy, "allowed_remote": "https://example.org/second.git"}))
             (root / "accounts").mkdir()

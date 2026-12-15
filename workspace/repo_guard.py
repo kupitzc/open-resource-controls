@@ -27,7 +27,10 @@ def inspect(repo: Path, policy: dict, revision: str = "HEAD") -> list[str]:
     results = {}
     limit = policy.get("allowed_remote")
     if limit is not None:
-        urls = git(repo, "remote", "get-url", "--push", "--all", "origin").decode().splitlines()
+        try:
+            urls = git(repo, "remote", "get-url", "--push", "--all", "origin").decode().splitlines()
+        except subprocess.CalledProcessError:
+            urls = []
         if urls != [limit]:
             findings.add("Push destination differs from the release receipt")
     fingerprint = hashlib.sha256()

@@ -136,8 +136,9 @@ class ResourceGovernor:
             if active or loaded and stable:requested=self.deep_profile
             if loaded and requested=='deep' and self.deep_profile!='deep' and gpu['free_mib']<6144:
                 requested=self.deep_profile  # Separate recovery threshold avoids reload thrash.
-            if requested!=self.deep_profile:
+            changed=requested!=self.deep_profile
+            if changed:
                 self.deep_profile=requested;self._changed_at=now
             return {'admitted':True,'profile':requested,'settings':copy.deepcopy(self.profiles[requested]),
-                    'sample':sample,'requires_reload':loaded,'mode':self.mode,
+                    'sample':sample,'requires_reload':bool(loaded and changed),'mode':self.mode,
                     'resource_budget':copy.deepcopy(self.budgets[requested])}
